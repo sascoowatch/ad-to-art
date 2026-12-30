@@ -4,8 +4,9 @@
   for (const p = host.split('.'); p.length >= 2; p.shift()) chain.push(p.join('.'));
 
   // Per-site off switch (set from the popup).
-  const { disabled = [] } = await chrome.storage.local.get('disabled');
-  if ([host, ...chain].some((d) => disabled.includes(d))) return;
+  const { disabled = [], enabled = true, hideReligious = false } = await chrome.storage.local.get(['disabled', 'enabled', 'hideReligious']);
+  if (!enabled || [host, ...chain].some((d) => disabled.includes(d))) return;
+  const pack = hideReligious ? ART_PACK.filter((a) => !isReligious(a)) : ART_PACK;
 
   // Per-site EasyList rules live in 256 small files, so a page loads only the few that cover its domain.
   const shards = await Promise.all([...new Set(chain.map(shardOf))].map(async (n) => {
@@ -36,7 +37,7 @@
     if (r.width < 100 || r.height < 50 || r.height > 700) return false;
     const content = 'main,article,form,video,nav';
     if (el.matches(content) || el.querySelector(content)) return false;
-    const a = pickArt(ART_PACK, r.width, r.height);
+    const a = pickArt(pack, r.width, r.height);
     if (!a) return false;
 
     const cs = getComputedStyle(el);

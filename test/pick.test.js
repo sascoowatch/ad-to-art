@@ -18,3 +18,8 @@ assert.strictEqual(pickArt(pack, 300, 300, first).file, 'square');
 const seen = new Set(Array.from({ length: 200 }, () => pickArt(pack, 300, 250).file));
 assert.ok([...seen].every((f) => pack.some((a) => a.file === f)));
 console.log('pick: all assertions passed');
+
+const { isReligious } = require('../extension/pick.js');
+assert.ok(isReligious({ title: 'Virgin and Child with Four Angels' }));
+assert.ok(isReligious({ title: 'Saint Lucy and Her Mother' }));
+assert.ok(!isReligious({ title: 'Piazza San Marco' }));

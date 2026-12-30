@@ -41,13 +41,13 @@ const results = {};
 results.initiallyOn = await boxes();
 const popup = await open(`chrome-extension://${EXT_ID}/popup.html`);
 await sleep(1500);
-results.popupText = await popup.ev("document.getElementById('state').textContent"); // popup JS ran (no http tab, so it says so)
+results.popupText = await popup.ev("document.getElementById('host').textContent"); // popup JS ran (no http tab, so it says so)
 await popup.ev("chrome.storage.local.set({ disabled: ['127.0.0.1'] })");
 results.afterDisable = await boxes();
 await popup.ev("chrome.storage.local.set({ disabled: [] })");
 results.afterEnable = await boxes();
 console.log(JSON.stringify(results));
-const ok = results.initiallyOn > 0 && results.afterDisable === 0 && results.afterEnable > 0 && /web pages only/.test(results.popupText);
+const ok = results.initiallyOn > 0 && results.afterDisable === 0 && results.afterEnable > 0 && /web pages only/i.test(results.popupText);
 console.log(ok ? 'toggle: PASS' : 'toggle: FAIL');
 srv.close();
 await done(ok ? 0 : 1);

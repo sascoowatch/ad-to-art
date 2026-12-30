@@ -31,7 +31,17 @@
   #wall { max-width:1040px; margin:56px auto 0; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:36px; align-items:end; }
   figure { margin:0; }
   figure img { display:block; width:100%; height:auto; border:12px solid #c9a24d; outline:1px solid #7a5a1c; box-shadow:inset 0 0 0 2px #7a5a1c, 0 14px 30px #0004; background:#e8dcc0; padding:8px; }
-  .facts { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 34px; margin:0 0 8px; padding:0; list-style:none; font:600 12px/1 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
+  .done { text-align:center; padding:56px 24px 0; }
+  .tick { display:inline-grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#3d7a4a; color:#fff; font-size:28px; box-shadow:0 0 0 8px #3d7a4a22; }
+  .done h2 { font:400 italic 34px/1.2 'Iowan Old Style',Georgia,serif; margin:18px 0 4px; }
+  .done p { margin:0; color:var(--muted); }
+  .steps { max-width:900px; margin:36px auto 0; padding:0 24px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; list-style:none; counter-reset:s; }
+  .steps li { counter-increment:s; text-align:center; font-size:16px; line-height:1.55; }
+  .steps li::before { content:counter(s); display:block; font:italic 52px/1 Georgia,serif; color:var(--gold); margin-bottom:6px; }
+  .steps b { display:block; font-size:18px; margin-bottom:2px; }
+  .pin { display:inline-block; padding:0 7px; border:1px solid #cdbf9f; border-radius:6px; background:#fff; font-size:14px; }
+  @media (max-width:640px) { .steps { grid-template-columns:1fr; } }
+  .facts { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 34px; margin:0 0 36px; padding:0; list-style:none; font:600 12px/1 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
   figure { transition:transform .3s; } figure:hover { transform:translateY(-6px) rotate(-.4deg); }
   .reveal { opacity:0; transform:translateY(22px); transition:opacity .9s, transform .9s; } .reveal.in { opacity:1; transform:none; }
   figcaption, #herocredit { font-size:13px; line-height:1.4; }
@@ -52,9 +62,19 @@
   <div id="herocredit"></div>
 </div>
 
+<section class="done">
+  <div class="tick">&#10003;</div>
+  <h2>You're all set</h2>
+  <p>Ad to Art is installed. Here's what happens next.</p>
+</section>
+<ol class="steps">
+  <li><b>Browse as usual</b>Open any site. Where an ad would sit, a painting takes its place.</li>
+  <li><b>Pin it</b>Click the <span class="pin">&#129513;</span> puzzle icon in Chrome's toolbar, then the pin next to Ad to Art.</li>
+  <li><b>Turn it off anywhere</b>Click the pinned icon to switch it off for a single site.</li>
+</ol>
+
 <article>
   <ul class="facts"><li>Free</li><li>Private</li><li>Public-domain art</li></ul>
-  <div class="orn" style="margin-top:20px">&#10086;</div>
   <p class="reveal">I got tired of the web shouting at me. So wherever an ad would sit, you now get a painting instead, from the public domain, hung where the noise used to be. It all happens on your device: no accounts, no tracking, no data collected.</p>
 
   <div class="orn">&#10086;</div>

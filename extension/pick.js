@@ -9,4 +9,8 @@ function pickArt(pack, w, h, rand = Math.random) {
   return ranked[Math.floor(rand() * ranked.length)][1];
 }
 
-if (typeof module !== 'undefined') module.exports = { pickArt };
+// Titles of religious works, for the popup's "hide religious art" switch.
+const RELIGIOUS = /\b(saint|sint|virgin|madonna|christ|holy|heilig|angels?|crucifi\w*|annunciation|nativity|adoration|apostles?|magi)\b/i;
+const isReligious = (a) => RELIGIOUS.test(a.title);
+
+if (typeof module !== 'undefined') module.exports = { pickArt, isReligious };
