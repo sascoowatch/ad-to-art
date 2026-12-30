@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Ad to Art",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Replaces ad slots with public-domain paintings. No tracking, no data collection.",
   "permissions": [
     "storage",
     "activeTab"
   ],
+  "background": { "service_worker": "background.js" },
   "action": {
     "default_title": "Ad to Art",
     "default_popup": "popup.html",

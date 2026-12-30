@@ -67,4 +67,6 @@ Works with nudity or violence are kept out through the `EXCLUDE` list at the top
 Licence: GPLv3 (`LICENSE`), because the ad rules derive from EasyList; see extension/NOTICE.md for third-party material.
 
 ## Chrome Web Store pack
-`store/listing.md` (listing text, permission justifications), `store/privacy.html` (privacy policy to host), icons from `node tools/icons.mjs`. Upload zip: from inside `extension/`, `tar -a -c -f ../dist/ad-to-art-<version>.zip *` (PowerShell 5.1 Compress-Archive writes backslash paths).
+`store/listing.md` (listing text, permission justifications), `store/privacy.html` (privacy policy to host), icons from `node tools/icons.mjs`. Upload zip: `python tools/pack.py` writes `dist/ad-to-art-<version>.zip` with `manifest.json` at the root. (Git Bash's `tar` makes a tar file even when named .zip, which the store rejects.)
+
+Support: if this is useful to you, you can buy me a coffee at https://buymeacoffee.com/shahsas
