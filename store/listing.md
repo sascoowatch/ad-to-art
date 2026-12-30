@@ -34,7 +34,7 @@ Good to know
 Credits
 - Artworks: The Metropolitan Museum of Art Open Access (CC0) and the Rijksmuseum (CC0 / Public Domain Mark).
 - Ad selectors: EasyList (https://easylist.to/), GPLv3+ / CC BY-SA 3.0+.
-- Source code, GPLv3: [REPO URL]
+- Source code, GPLv3: https://github.com/sascoowatch/ad-to-art
 
 ## Single purpose (Privacy tab)
 Replace advertisement slots on web pages with public-domain artworks.
