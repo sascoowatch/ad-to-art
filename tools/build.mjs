@@ -9,6 +9,15 @@ const TMP = new URL('pack.tmp/', OUT);
 const RULES_ONLY = process.argv.includes('--rules-only');
 const WIDE_ONLY = process.argv.includes('--wide-only'); // add just the wide works to the existing pack
 const N = Number(process.argv.slice(2).find((a) => /^\d+$/.test(a)) ?? 40);
+// Works kept out of the pack (nudity, violence), by pack file name. Add to this list instead of editing the pack by hand.
+const EXCLUDE = new Set([
+  'met-435831', // The Birth of Venus: full nude
+  'met-436127', // Woman Bathing in a Shallow Tub: nude
+  'met-436071', // Saint Reparata Tortured with Red-Hot Irons: torture
+  'met-436078', // Charity: exposed breast, nursing scene
+  'rijks-200107790', // De kruisiging: crucifixion
+  'rijks-200106864', // Man met een vrouw op schoot: intimate couple
+]);
 const headers = { 'User-Agent': 'ad-to-art-pack-builder' };
 
 async function get(url, kind = 'json') {
@@ -56,7 +65,7 @@ async function met() {
   const { objectIDs } = await get(`${MET}/objects?departmentIds=11`);
   return collect(objectIDs.filter((_, i) => i % 7 === 0), N, async (id) => {
     const o = await get(`${MET}/objects/${id}`);
-    if (!o.isPublicDomain || !o.primaryImageSmall) return null;
+    if (!o.isPublicDomain || !o.primaryImageSmall || EXCLUDE.has(`met-${id}`)) return null;
     const buf = await get(o.primaryImageSmall, 'buf');
     const d = jpegSize(buf);
     if (!d) return null;
@@ -98,7 +107,7 @@ async function rijks() {
   return collect(ids, N, async (id) => {
     const o = await get(`${id}?_profile=la-framed`);
     const img = publicImageId(o);
-    if (!img) return null;
+    if (!img || EXCLUDE.has(`rijks-${id.split('/').pop()}`)) return null;
     const buf = await get(`https://iiif.micr.io/${img}/full/!800,800/0/default.jpg`, 'buf');
     const d = jpegSize(buf);
     if (!d) return null;

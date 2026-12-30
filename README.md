@@ -50,6 +50,9 @@ Measured on Chrome for Testing 159, one load per site, headless, with scrolling:
 - Cost: scanning the text nodes takes 1-8 ms on pages with 3,000-8,000 text nodes.
 - DOM test (`test/browser/heur-test.mjs`): label and host-based iframe positives are replaced; decoys are not (a label beside a real headline, plain "AD", a label next to an article, an ordinary iframe, a sponsored link, an empty box with no reserved height, an empty box that fills with text before the second scan).
 
+## Pack content
+Works with nudity or violence are kept out through the `EXCLUDE` list at the top of `tools/build.mjs` (checked by eye on contact sheets of the whole pack; titles alone are not enough). Add a pack file name there and rebuild, or re-run the build, to drop more.
+
 ## Known limits (prototype)
 - EasyList plus the two signals above: generic rules, per-site rules and exceptions. "Everywhere except site X" rules (`~x.com##...`) and extended syntax (`:has-text`, scriptlets) are skipped. Rules the browser rejects are dropped at load.
 - Slots inside ad iframes are not processed; the iframe element in the parent page is replaced instead, which covers the common case.
