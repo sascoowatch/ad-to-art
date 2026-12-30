@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Ad to Art",
+  "version": "0.1.0",
+  "description": "Replaces ad slots with public-domain paintings. No tracking, no data collection.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "Ad to Art",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "selectors.js",
+        "pack/manifest.js",
+        "pick.js",
+        "shard.js",
+        "heuristics.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pack/*.jpg",
+        "rules/*.json"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

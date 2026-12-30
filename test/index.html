@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ad-to-art test page</title>
+<style>
+  body { font: 16px system-ui; max-width: 900px; margin: 20px auto; }
+  .fake { background: #fc0; display: flex; align-items: center; justify-content: center; }
+</style>
+<h1>Ad to Art test page</h1>
+<p>Paragraph before the ads. This text must stay untouched.</p>
+<div id="ad_banner" class="fake" style="width:300px;height:250px">FAKE AD 300x250</div>
+<p>Paragraph between ads.</p>
+<div id="top-ad" class="fake" style="width:728px;height:90px">FAKE AD 728x90</div>
+<div id="sidebar-ad" class="fake" style="width:160px;height:600px">FAKE AD 160x600</div>
+<div id="ad-top" class="fake" style="width:40px;height:20px">TINY, must be skipped</div>
+<div id="content-wrapper"><p id="real">Real content that must survive.</p></div>
+<script>
+  // Stand-in for the extension runtime when the files are loaded as plain scripts.
+  window.chrome = { runtime: { getURL: (p) => '../extension/' + p }, storage: { local: { get: async () => ({}) } } };
+  setTimeout(() => { // a late-injected ad, to exercise the MutationObserver
+    const d = document.createElement('div');
+    d.className = 'sponsored-ad fake';
+    d.style.cssText = 'width:300px;height:250px';
+    d.textContent = 'LATE FAKE AD';
+    document.body.append(d);
+  }, 1000);
+</script>
+<script src="../extension/selectors.js"></script>
+<script src="../extension/pack/manifest.js"></script>
+<script src="../extension/pick.js"></script>
+<script src="../extension/shard.js"></script>
+<script src="../extension/heuristics.js"></script>
+<script src="../extension/content.js"></script>
